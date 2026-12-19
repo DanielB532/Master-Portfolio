@@ -1,0 +1,157 @@
+// Content for /agents. Only facts Daniel has supplied; leave a field out rather than guess.
+
+export const agentsPage = {
+  title: 'AI agents',
+  metaTitle: 'AI Agents & LLM Workflows | Daniel Boadu',
+  description:
+    'Case studies of the AI agents and LLM workflows Daniel Boadu designs, builds and tests: the problem, how each agent works, how it was tested and the result.',
+  intro: [
+    'I design, build and test AI agents and LLM workflows that teams use every week. I\u2019ve used generative AI daily since ChatGPT launched in late 2022.',
+    'Each case study below covers the problem, how the agent works, how I tested it, and the result.',
+  ],
+  // Headline numbers, all taken from the case studies below
+  stats: [
+    { value: '20\u201330 min', label: 'weekly report, down from 2\u20133 hours' },
+    { value: '5\u201310 min', label: 'UTM tagging per batch, down from an hour' },
+    { value: '5/5', label: 'hardest edge cases passed' },
+    { value: '0', label: 'corrections across hundreds of sends' },
+  ],
+};
+
+export type AgentCase = {
+  id: string;
+  name: string;
+  context?: string;         // where it was built (only if stated)
+  status?: string;
+  built?: string;
+  problem?: string;
+  how?: string[];
+  tested?: string[];
+  result?: string[];
+  list?: string[];          // for entries that are a set of builds rather than one agent
+  links?: { label: string; href: string }[];
+  image?: { src: string; alt: string };
+};
+
+export const agentCases: AgentCase[] = [
+  {
+    id: 'weekly-reporting-agent',
+    name: 'Weekly Reporting Agent',
+    context: 'Hyve Group',
+    status: 'Used every week',
+    built: 'Custom GPT',
+    problem: 'Weekly email performance reporting for senior leadership took 2\u20133 hours by hand.',
+    how: ['Takes raw HubSpot email stats and turns them into a PowerPoint performance report.'],
+    tested: ['Output checked against the source HubSpot figures each week before sharing.'],
+    result: ['2\u20133 hours down to 20\u201330 minutes, roughly 70\u2013120 hours saved a year.', 'Used every week.'],
+    links: [{ label: 'See the post on LinkedIn', href: 'https://lnkd.in/p/emzUN4Rp' }],
+    image: {
+      src: '/ai/weekly-reporting-agent.webp',
+      alt: 'How the Weekly Reporting Agent works: setup, input, analysis, findings, recommendations and the finished PowerPoint report, with figures blurred',
+    },
+  },
+  {
+    id: 'utm-tagger',
+    name: 'UTM Tagger',
+    context: 'Hyve Group',
+    status: 'In use',
+    built: 'Custom GPT',
+    problem:
+      'Every campaign link needs consistent UTM tags. Doing it by hand took about an hour per batch and risked typos that break reporting.',
+    how: [
+      'I give it the link and the email name. It applies our naming rules, adds the tags in the right order, and validates each link.',
+      'It leaves out invalid links, download links, mailto, unsubscribe and anchor links.',
+      'It adapts source and medium for other channels.',
+    ],
+    tested: [
+      'Wrote a 30-case test set with an answer key covering standard and edge cases.',
+      'Ran the 5 hardest edge cases: existing parameters and #fragments, old UTMs that must be replaced, special characters like & % and apostrophes, a link missing https://, and system links that should be excluded. 5/5 passed, matching the answer key character for character.',
+      'Every tagged link is also checked in a test send and confirmed in campaign reporting.',
+    ],
+    result: [
+      'An hour down to 5\u201310 minutes.',
+      'Used by two colleagues, including one in digital marketing for other channels.',
+      'Used across hundreds of sends with zero corrections needed.',
+    ],
+    links: [
+      { label: 'Watch the demo on LinkedIn', href: 'https://lnkd.in/p/e6pUZh2U' },
+      { label: 'Try a lighter version on this site', href: '/#utm' },
+    ],
+  },
+  {
+    id: 'email-scorecard',
+    name: 'Email Scorecard',
+    context: 'Hyve Group',
+    status: 'Team tool',
+    built: 'Scoring rubric',
+    problem: 'No consistent quality bar for emails before they went out.',
+    how: ['Scores an email draft out of 100 against Hyve\u2019s email best practices, with feedback on what to fix.'],
+    tested: [
+      'Used by the team as a pre-send quality gate for three months.',
+      'Emails needed 80+ to be approved and were reworked until they passed.',
+    ],
+    result: ['A shared, repeatable quality standard.', 'Still available as a team tool.'],
+  },
+  {
+    id: 'knowledge-bases',
+    name: 'Knowledge bases and reusable skills',
+    built: 'Claude Projects and Skills, custom GPTs',
+    how: [
+      'I build agents on curated knowledge sources.',
+      'GPTs loaded with uploaded files: Hyve\u2019s email best practices, and Fintech Meetup\u2019s event details so drafted emails get accurate event information.',
+      'Claude Projects and Skills for repeatable work.',
+    ],
+  },
+  {
+    id: 'briefing-qa-assistant',
+    name: 'Email briefing and QA assistant',
+    context: 'Hyve Group',
+    status: 'In development',
+    problem:
+      'Email requests came through a long form, approvals were slow, and it was hard to see when an email had actually been sent.',
+    how: [
+      'Gathered the team\u2019s pain points and turned them into a spec.',
+      'Built a working demo of a conversational intake tool that structures requests, speeds up sign-off and tracks send status.',
+    ],
+  },
+  {
+    id: 'b2b-outreach-agent',
+    name: 'B2B outreach agent',
+    context: 'My side business',
+    built: 'Claude',
+    problem: 'Finding and contacting the right small businesses by hand is slow.',
+    how: [
+      'An agentic workflow finds UK vehicle styling shops, pulls contact details from their websites, and drafts personalised emails into a sheet.',
+      'I review every email before it\u2019s sent, so there is always a human in the loop.',
+    ],
+    result: ['Led to replies and in-person meetings with prospects.'],
+  },
+  {
+    id: 'ai-coding',
+    name: 'Built with AI coding',
+    context: 'Personal and side projects',
+    built: 'Claude Code, GitHub, Vercel',
+    list: [
+      'This portfolio site, including the working UTM link builder and site search.',
+      'A business website with a 600+ product catalogue.',
+      'A prototype virtual try-on fashion app using Supabase and the Fashn.ai API.',
+    ],
+  },
+  {
+    id: 'ai-adoption',
+    name: 'AI adoption and enablement',
+    context: 'Hyve Group',
+    list: [
+      'Ran an AI masterclass for my team.',
+      'Made the case to my manager for a company Claude Max subscription, now used across the business.',
+    ],
+  },
+];
+
+export const testingMethod = [
+  { step: 'Write the answer key first', text: 'I decide what a correct output looks like before running anything.' },
+  { step: 'Pick edge cases on purpose', text: 'I choose the hard cases deliberately, not just the easy ones.' },
+  { step: 'Test in a fresh chat', text: 'Each run starts clean, so earlier answers can\u2019t influence it.' },
+  { step: 'Score against the key', text: 'Every output is checked against the answer key. If anything fails, I fix it and run it again.' },
+  { step: 'Keep a human check', text: 'Test sends and a review happen before anything goes live.' },
+];
