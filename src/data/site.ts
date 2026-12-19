@@ -65,7 +65,7 @@ export const aiBuilds: {
   image?: { src: string; alt: string };
 }[] = [
   {
-    name: 'UTM Tagging Assistant',
+    name: 'UTM Tagger',
     where: 'Hyve Group',
     status: 'In use',
     built: 'Custom GPT (ChatGPT)',
@@ -101,7 +101,7 @@ export const aiBuilds: {
     link: { label: 'See the before and after', href: '/work/html-email-fixes/' },
   },
   {
-    name: 'Email briefing & QA assistant',
+    name: 'Email briefing and QA assistant',
     where: 'Hyve Group',
     status: 'In development',
     built: 'Claude',
@@ -109,8 +109,8 @@ export const aiBuilds: {
     solution: 'A conversational intake tool that structures each request, speeds up sign-off and tracks send status, built from a spec I wrote with the team\u2019s pain points.',
   },
   {
-    name: 'Personalised outreach pipeline',
-    where: 'Side project',
+    name: 'B2B outreach agent',
+    where: 'Side business',
     status: 'Built',
     built: 'Claude, spreadsheets, manual send',
     problem: 'Cold outreach to small businesses is slow when every email has to be researched and written from scratch.',

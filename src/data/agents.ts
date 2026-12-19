@@ -39,9 +39,13 @@ export const agentCases: AgentCase[] = [
     name: 'Weekly Reporting Agent',
     context: 'Hyve Group',
     status: 'Used every week',
-    built: 'Custom GPT',
+    built: 'Custom GPT (ChatGPT)',
     problem: 'Weekly email performance reporting for senior leadership took 2\u20133 hours by hand.',
-    how: ['Takes raw HubSpot email stats and turns them into a PowerPoint performance report.'],
+    how: [
+      'Takes raw HubSpot email stats, as screenshots or PDFs, and turns them into a manager-ready PowerPoint performance report.',
+      'The report covers key metrics, benchmark flags and recommendations.',
+      'It also supports or challenges my own observations.',
+    ],
     tested: ['Output checked against the source HubSpot figures each week before sharing.'],
     result: ['2\u20133 hours down to 20\u201330 minutes, roughly 70\u2013120 hours saved a year.', 'Used every week.'],
     links: [{ label: 'See the post on LinkedIn', href: 'https://lnkd.in/p/emzUN4Rp' }],
@@ -55,13 +59,14 @@ export const agentCases: AgentCase[] = [
     name: 'UTM Tagger',
     context: 'Hyve Group',
     status: 'In use',
-    built: 'Custom GPT',
+    built: 'Custom GPT (ChatGPT)',
     problem:
       'Every campaign link needs consistent UTM tags. Doing it by hand took about an hour per batch and risked typos that break reporting.',
     how: [
       'I give it the link and the email name. It applies our naming rules, adds the tags in the right order, and validates each link.',
       'It leaves out invalid links, download links, mailto, unsubscribe and anchor links.',
       'It adapts source and medium for other channels.',
+      'Links come back ready to paste straight into HubSpot.',
     ],
     tested: [
       'Wrote a 30-case test set with an answer key covering standard and edge cases.',
@@ -87,7 +92,7 @@ export const agentCases: AgentCase[] = [
     problem: 'No consistent quality bar for emails before they went out.',
     how: ['Scores an email draft out of 100 against Hyve\u2019s email best practices, with feedback on what to fix.'],
     tested: [
-      'Used by the team as a pre-send quality gate for three months.',
+      'Used by the team as a pre-send quality gate for three months, starting early in my time at Hyve.',
       'Emails needed 80+ to be approved and were reworked until they passed.',
     ],
     result: ['A shared, repeatable quality standard.', 'Still available as a team tool.'],
@@ -95,10 +100,13 @@ export const agentCases: AgentCase[] = [
   {
     id: 'knowledge-bases',
     name: 'Knowledge bases and reusable skills',
-    built: 'Claude Projects and Skills, custom GPTs',
+    built: 'Custom GPTs (ChatGPT), Claude Projects and Skills',
+    problem:
+      'Event emails need accurate, specific details, and checking every draft against the event information by hand is slow.',
     how: [
       'I build agents on curated knowledge sources.',
-      'GPTs loaded with uploaded files: Hyve\u2019s email best practices, and Fintech Meetup\u2019s event details so drafted emails get accurate event information.',
+      'At Hyve: GPTs loaded with uploaded files, including Hyve\u2019s email best practices and Fintech Meetup\u2019s event details.',
+      'The Fintech Meetup GPT takes a drafted email and strengthens it with the right facts, angles and proof points.',
       'Claude Projects and Skills for repeatable work.',
     ],
   },
@@ -108,17 +116,17 @@ export const agentCases: AgentCase[] = [
     context: 'Hyve Group',
     status: 'In development',
     problem:
-      'Email requests came through a long form, approvals were slow, and it was hard to see when an email had actually been sent.',
+      'Email requests came through a long form, approvals were slow, and it was hard to see when an email had actually been sent. A senior colleague asked me to make the email-building and QA process more reliable.',
     how: [
-      'Gathered the team\u2019s pain points and turned them into a spec.',
-      'Built a working demo of a conversational intake tool that structures requests, speeds up sign-off and tracks send status.',
+      'A colleague\u2019s team listed what they disliked about the process, I added my own list, and I compiled them into a spec.',
+      'From the spec I built a working demo of a conversational intake tool that replaces the form: it structures each request, speeds up sign-off and tracks send status.',
     ],
   },
   {
     id: 'b2b-outreach-agent',
     name: 'B2B outreach agent',
-    context: 'My side business',
-    built: 'Claude',
+    context: 'Side business',
+    built: 'Claude, spreadsheets',
     problem: 'Finding and contacting the right small businesses by hand is slow.',
     how: [
       'An agentic workflow finds UK vehicle styling shops, pulls contact details from their websites, and drafts personalised emails into a sheet.',
@@ -132,9 +140,9 @@ export const agentCases: AgentCase[] = [
     context: 'Personal and side projects',
     built: 'Claude Code, GitHub, Vercel',
     list: [
-      'This portfolio site, including the working UTM link builder and site search.',
+      'This portfolio site, including the working UTM link builder and site search. Each case study is a single content file, and every change goes live automatically.',
       'A business website with a 600+ product catalogue.',
-      'A prototype virtual try-on fashion app using Supabase and the Fashn.ai API.',
+      'A prototype virtual try-on fashion app: upload a photo and clothes, see the try-on, save the look. Moved from Lovable to Claude Code via GitHub; uses Supabase and the Fashn.ai API.',
     ],
   },
   {
@@ -142,7 +150,7 @@ export const agentCases: AgentCase[] = [
     name: 'AI adoption and enablement',
     context: 'Hyve Group',
     list: [
-      'Ran an AI masterclass for my team.',
+      'Ran a short AI masterclass for my team.',
       'Made the case to my manager for a company Claude Max subscription, now used across the business.',
     ],
   },
