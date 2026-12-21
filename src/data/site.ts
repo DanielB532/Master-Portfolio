@@ -111,10 +111,11 @@ export const aiBuilds: {
   {
     name: 'B2B outreach agent',
     where: 'Side business',
-    status: 'Built',
+    status: 'In use',
     built: 'Claude, spreadsheets',
     problem: 'Cold outreach to small businesses is slow when every email has to be researched and written from scratch.',
     solution: 'A workflow that finds target businesses, pulls contact details from their websites and drafts a personalised email for each one into a sheet. I check them before anything is sent, and again afterwards.',
+    link: { label: 'See the case study', href: '/agents/#b2b-outreach-agent' },
   },
   {
     name: 'This website',
