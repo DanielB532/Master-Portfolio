@@ -70,6 +70,7 @@ const initials = `${site.firstName[0]}${site.lastName[0]}`;
         <div class="msg-body">
           <p class="greeting">Hi there,</p>
           <p class="lede">{site.intro}</p>
+          <p class="ai-pointer">Hiring for AI? <a href="/agents/">See my AI agents →</a></p>
           <dl class="hero-stats">
             {site.stats.map((st) => (<div><dt class="big-num">{st.value}</dt><dd>{st.label}</dd></div>))}
           </dl>
@@ -530,6 +531,9 @@ const initials = `${site.firstName[0]}${site.lastName[0]}`;
   .statement { font-size: clamp(24px, 3vw, 36px); font-weight: 800; line-height: 1.15; letter-spacing: -.02em; max-width: 24ch; margin-top: 28px; }
   .ai-note { margin-top: 14px; max-width: 64ch; font-size: 15.5px; }
   .ai-note a { color: var(--white); text-decoration-color: var(--red); text-underline-offset: 3px; }
+  .ai-pointer { margin-top: 14px; font-size: 16px; color: var(--grey); }
+  .ai-pointer a { color: var(--black); font-weight: 700; text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px; }
+  .ai-pointer a:hover { color: var(--red); }
   .ai-more { margin-top: 20px; display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
   .rules { list-style: none; margin: 28px 0 0; padding: 0; display: grid; border-top: 1px solid var(--rule-dark); }
   .rule { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: start; padding: 18px 4px; border-bottom: 1px solid var(--rule-dark); }
