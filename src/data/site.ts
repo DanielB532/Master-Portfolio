@@ -86,7 +86,7 @@ export const aiBuilds: {
   {
     name: 'Fintech Meetup email enhancer',
     where: 'Hyve Group',
-    status: 'In use',
+    status: 'Previously used',
     built: 'Custom GPT (ChatGPT)',
     problem: 'Event emails need accurate, specific details, and checking every draft against the event information is slow.',
     solution: 'A GPT loaded with all of Fintech Meetup\u2019s event details that takes a drafted email and strengthens it with the right facts, angles and proof points.',
