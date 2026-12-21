@@ -156,6 +156,7 @@ export const agentCases: AgentCase[] = [
     context: 'Hyve Group',
     list: [
       'Ran a short AI masterclass for my team.',
+      'Shared the GPTs I built with Fintech Meetup\u2019s head of marketing, who asked for them.',
       'Made the case to my manager for a company Claude Max subscription, now used across the business.',
     ],
   },
