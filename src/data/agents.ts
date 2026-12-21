@@ -114,12 +114,12 @@ export const agentCases: AgentCase[] = [
     id: 'briefing-qa-assistant',
     name: 'Email briefing and QA assistant',
     context: 'Hyve Group',
-    status: 'In development',
+    status: 'Built, not currently in use',
     problem:
       'Email requests came through a long form, approvals were slow, and it was hard to see when an email had actually been sent. A senior colleague asked me to make the email-building and QA process more reliable.',
     how: [
       'A colleague\u2019s team listed what they disliked about the process, I added my own list, and I compiled them into a spec.',
-      'From the spec I built a working demo of a conversational intake tool that replaces the form: it structures each request, speeds up sign-off and tracks send status.',
+      'From the spec I built a conversational intake tool to replace the form, designed to structure each request, speed up sign-off and track send status.',
     ],
   },
   {
@@ -130,7 +130,12 @@ export const agentCases: AgentCase[] = [
     problem: 'Finding and contacting the right small businesses by hand is slow.',
     how: [
       'An agentic workflow finds UK vehicle styling shops, pulls contact details from their websites, and drafts personalised emails into a sheet.',
-      'I review every email before it\u2019s sent, so there is always a human in the loop.',
+      'I check the shops and emails before anything is sent, and again afterwards, so there is always a human in the loop.',
+    ],
+    tested: [
+      'Took a random sample of 20 shops it had contacted and checked whether each email matched what the shop already sells.',
+      '19 out of 20 were right, including two shops that already sold the product, where the agent spotted it and changed its pitch.',
+      'The one miss assumed a shop didn\u2019t sell something it did.',
     ],
     result: ['Led to replies and in-person meetings with prospects.'],
   },

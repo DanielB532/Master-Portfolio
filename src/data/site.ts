@@ -103,18 +103,18 @@ export const aiBuilds: {
   {
     name: 'Email briefing and QA assistant',
     where: 'Hyve Group',
-    status: 'In development',
+    status: 'Built, not currently in use',
     built: 'Claude',
     problem: 'Email requests arrive through a long form, approvals are slow, and it is hard to see when an email has actually gone out.',
-    solution: 'A conversational intake tool that structures each request, speeds up sign-off and tracks send status, built from a spec I wrote with the team\u2019s pain points.',
+    solution: 'A conversational intake tool designed to structure each request, speed up sign-off and track send status, built from a spec I wrote with the team\u2019s pain points.',
   },
   {
     name: 'B2B outreach agent',
     where: 'Side business',
     status: 'Built',
-    built: 'Claude, spreadsheets, manual send',
+    built: 'Claude, spreadsheets',
     problem: 'Cold outreach to small businesses is slow when every email has to be researched and written from scratch.',
-    solution: 'A workflow that finds target businesses, pulls contact details from their websites and drafts a personalised email for each one into a sheet, which I review and send myself.',
+    solution: 'A workflow that finds target businesses, pulls contact details from their websites and drafts a personalised email for each one into a sheet. I check them before anything is sent, and again afterwards.',
   },
   {
     name: 'This website',
