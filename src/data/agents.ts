@@ -84,7 +84,7 @@ export const agentCases: AgentCase[] = [
     ],
     result: [
       'Up to an hour down to 5\u201310 minutes per report, including review. These are my working estimates.',
-      'Clients get everything they need on one page.',
+      'Clients can see delivery, opens and clicks on one page.',
     ],
   },
   {
