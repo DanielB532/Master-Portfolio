@@ -1,7 +1,6 @@
 ---
 title: Fixing broken HTML emails with AI
 order: 5
-draft: true # kept as a card in the homepage AI tools section instead
 client: Hyve Group · Groceryshop 2026
 industry: B2B events
 period: Sep 2026
@@ -45,7 +44,7 @@ gallery:
   - { image: /work/html-fixes/after-typo.png, caption: "After: \"near Border Grill\"", alt: "Instacart email paragraph corrected to 'near Border Grill'" }
 next:
   - Turn the fixes into a short checklist of the HTML patterns that break most often, so they're caught at the first build rather than in QA.
-  - Add a mobile and desktop preview check to the briefing and QA assistant, so broken custom HTML is flagged automatically.
+  - Add a mobile and desktop preview check to the QA process, so broken custom HTML is flagged automatically.
 ---
 
 ## The challenge

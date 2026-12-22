@@ -115,6 +115,7 @@ export const aiBuilds: {
   },
   {
     name: 'HTML email troubleshooting',
+    caseStudy: '/work/html-email-fixes/',
     where: 'Hyve Group',
     status: 'Done',
     built: 'AI-assisted debugging',
