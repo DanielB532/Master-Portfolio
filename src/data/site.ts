@@ -12,7 +12,7 @@ export const site = {
   location: 'London, UK',
   // Matches the opening of Daniel's LinkedIn About section
   intro:
-    'I build AI tools that make campaigns faster, cleaner and easier to run. I have 5+ years in email marketing, CRM and copywriting across 20+ B2B and B2C brands in the UK and US, and I\u2019ve used generative AI every day since ChatGPT launched in 2022. At Hyve Group I run email from start to finish for the Shoptalk and Groceryshop events, and I design, build and test AI agents and workflows for my team.',
+    'When it comes to email marketing, CRM and AI, I\u2019m your guy. I build AI tools that make campaigns faster, cleaner and easier to run. I have 5+ years in email marketing, CRM and copywriting across 20+ B2B and B2C brands in the UK and US, and I\u2019ve used generative AI every day since ChatGPT launched in 2022. At Hyve Group I run email from start to finish for the Shoptalk and Groceryshop events, and I design, build and test AI agents and workflows for my team.',
   stats: [
     { value: '5+', label: 'years in email marketing' },
     { value: '20+', label: 'B2B and B2C brands' },
