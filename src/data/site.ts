@@ -53,7 +53,7 @@ export const skills = [
   },
   {
     name: 'AI & automation',
-    text: 'Building AI assistants and workflows that remove repetitive campaign work, from link tagging to briefing and QA.',
+    text: 'Building AI assistants and workflows that remove repetitive campaign work, from link tagging to reporting.',
     proof: { label: 'AI builds', href: '/#ai' },
   },
 ];
@@ -87,6 +87,15 @@ export const aiBuilds: {
     image: { src: '/ai/weekly-reporting-agent.webp', alt: 'How the Weekly Reporting Agent works: setup, input, analysis, findings, recommendations and the finished PowerPoint report' },
   },
   {
+    name: 'E-blast Reporting Workflow',
+    caseStudy: '/agents/#eblast-reporting',
+    where: 'Hyve Group',
+    status: 'In use',
+    built: 'AI-assisted workflow',
+    problem: 'Every client e-blast report was a PowerPoint built by hand, which could take up to an hour.',
+    solution: 'Turns HubSpot performance exports into a one-page client report showing delivery, opens and clicks. It cut each report from up to an hour to 5 to 10 minutes, including review.',
+  },
+  {
     name: 'Fintech Meetup email enhancer',
     caseStudy: '/agents/#knowledge-bases',
     where: 'Hyve Group',
@@ -96,24 +105,6 @@ export const aiBuilds: {
     solution: 'A GPT loaded with all of Fintech Meetup\u2019s event details that takes a drafted email and strengthens it with the right facts, angles and proof points.',
   },
   {
-    name: 'HTML email troubleshooting',
-    caseStudy: '/work/html-email-fixes/',
-    where: 'Hyve Group',
-    status: 'Done',
-    built: 'AI-assisted debugging',
-    problem: 'Sponsor-supplied HTML broke two Groceryshop emails, one on mobile and one spilling off the page, days before send.',
-    solution: 'Used AI to find what was breaking each layout, fixed the code myself and re-tested, then caught a copy error in the same QA pass.',
-  },
-  {
-    name: 'Email briefing and QA assistant',
-    caseStudy: '/agents/#briefing-qa-assistant',
-    where: 'Hyve Group',
-    status: 'Built, not currently in use',
-    built: 'Claude',
-    problem: 'Email requests arrive through a long form, approvals are slow, and it is hard to see when an email has actually gone out.',
-    solution: 'A conversational intake tool designed to structure each request, speed up sign-off and track send status, built from a spec I wrote with the team\u2019s pain points.',
-  },
-  {
     name: 'B2B outreach agent',
     caseStudy: '/agents/#b2b-outreach-agent',
     where: 'Side business',
@@ -121,6 +112,14 @@ export const aiBuilds: {
     built: 'Claude, spreadsheets',
     problem: 'Cold outreach to small businesses is slow when every email has to be researched and written from scratch.',
     solution: 'A workflow that finds target businesses, pulls contact details from their websites and drafts a personalised email for each one into a sheet. I check them before anything is sent, and again afterwards.',
+  },
+  {
+    name: 'HTML email troubleshooting',
+    where: 'Hyve Group',
+    status: 'Done',
+    built: 'AI-assisted debugging',
+    problem: 'Sponsor-supplied HTML broke two Groceryshop emails, one on mobile and one spilling off the page, days before send.',
+    solution: 'Used AI to find what was breaking each layout, fixed the code myself and re-tested, then caught a copy error in the same QA pass.',
   },
   {
     name: 'This website',

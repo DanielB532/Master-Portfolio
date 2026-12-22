@@ -145,18 +145,6 @@ export const agentCases: AgentCase[] = [
     ],
   },
   {
-    id: 'briefing-qa-assistant',
-    name: 'Email briefing and QA assistant',
-    context: 'Hyve Group',
-    status: 'Built, not currently in use',
-    problem:
-      'Email requests came through a long form, approvals were slow, and it was hard to see when an email had actually been sent. A senior colleague asked me to make the email-building and QA process more reliable.',
-    how: [
-      'A colleague\u2019s team listed what they disliked about the process, I added my own list, and I compiled them into a spec.',
-      'From the spec I built a conversational intake tool to replace the form, designed to structure each request, speed up sign-off and track send status.',
-    ],
-  },
-  {
     id: 'b2b-outreach-agent',
     name: 'B2B outreach agent',
     context: 'Side business',
