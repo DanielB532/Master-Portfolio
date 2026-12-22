@@ -62,10 +62,12 @@ export const skills = [
 export const aiBuilds: {
   name: string; where: string; status: string; built: string; problem: string; solution: string;
   link?: { label: string; href: string };
+  caseStudy?: string; // where the card's title and case study link go
   image?: { src: string; alt: string };
 }[] = [
   {
     name: 'UTM Tagger',
+    caseStudy: '/agents/#utm-tagger',
     where: 'Hyve Group',
     status: 'In use',
     built: 'Custom GPT (ChatGPT)',
@@ -75,6 +77,7 @@ export const aiBuilds: {
   },
   {
     name: 'Weekly Reporting Agent',
+    caseStudy: '/agents/#weekly-reporting-agent',
     where: 'Hyve Group',
     status: 'In use',
     built: 'Custom GPT (ChatGPT)',
@@ -85,6 +88,7 @@ export const aiBuilds: {
   },
   {
     name: 'Fintech Meetup email enhancer',
+    caseStudy: '/agents/#knowledge-bases',
     where: 'Hyve Group',
     status: 'Previously used',
     built: 'Custom GPT (ChatGPT)',
@@ -93,15 +97,16 @@ export const aiBuilds: {
   },
   {
     name: 'HTML email troubleshooting',
+    caseStudy: '/work/html-email-fixes/',
     where: 'Hyve Group',
     status: 'Done',
     built: 'AI-assisted debugging',
     problem: 'Sponsor-supplied HTML broke two Groceryshop emails, one on mobile and one spilling off the page, days before send.',
     solution: 'Used AI to find what was breaking each layout, fixed the code myself and re-tested, then caught a copy error in the same QA pass.',
-    link: { label: 'See the before and after', href: '/work/html-email-fixes/' },
   },
   {
     name: 'Email briefing and QA assistant',
+    caseStudy: '/agents/#briefing-qa-assistant',
     where: 'Hyve Group',
     status: 'Built, not currently in use',
     built: 'Claude',
@@ -110,15 +115,16 @@ export const aiBuilds: {
   },
   {
     name: 'B2B outreach agent',
+    caseStudy: '/agents/#b2b-outreach-agent',
     where: 'Side business',
     status: 'In use',
     built: 'Claude, spreadsheets',
     problem: 'Cold outreach to small businesses is slow when every email has to be researched and written from scratch.',
     solution: 'A workflow that finds target businesses, pulls contact details from their websites and drafts a personalised email for each one into a sheet. I check them before anything is sent, and again afterwards.',
-    link: { label: 'See the case study', href: '/agents/#b2b-outreach-agent' },
   },
   {
     name: 'This website',
+    caseStudy: '/agents/#ai-coding',
     where: 'Personal',
     status: 'Live',
     built: 'Claude Code, Astro, GitHub, Vercel',

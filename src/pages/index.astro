@@ -152,10 +152,10 @@ const initials = `${site.firstName[0]}${site.lastName[0]}`;
               <li class="rule" data-search={`${b.name} ${b.solution} ${b.built} ai automation`.toLowerCase()}>
                 <span class:list={['toggle', { on }]} role="img" aria-label={on ? 'On' : 'Off'}><i></i></span>
                 <div class="rule-main">
-                  <p class="rule-name">{b.name} <span class="eyebrow">{b.where} · {b.status}</span></p>
+                  <p class="rule-name">{b.caseStudy ? <a href={b.caseStudy}>{b.name}</a> : b.name} <span class="eyebrow">{b.where} · {b.status}</span></p>
                   <p class="rule-desc">{b.solution}</p>
                   {b.image && <a class="rule-shot" href={b.image.src} target="_blank" rel="noopener"><img src={b.image.src} alt={b.image.alt} loading="lazy" width="1536" height="1024" /></a>}
-                  <p class="rule-meta"><span class="eyebrow">Built with</span> {b.built}{b.link && <> · <a href={b.link.href} target={b.link.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{b.link.label} →</a></>}</p>
+                  <p class="rule-meta"><span class="eyebrow">Built with</span> {b.built}{b.caseStudy && <> · <a href={b.caseStudy}>See the case study →</a></>}{b.link && <> · <a href={b.link.href} target={b.link.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{b.link.label} →</a></>}</p>
                 </div>
               </li>
             );
@@ -543,6 +543,8 @@ const initials = `${site.firstName[0]}${site.lastName[0]}`;
   .toggle.on i { left: 19px; }
   .rule-name { font-weight: 800; font-size: 17px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
   .rule-desc { color: #D4D4D8; font-size: 15px; margin-top: 4px; max-width: 72ch; }
+  .rule-name a { text-decoration: none; }
+  .rule-name a:hover { color: var(--red-bright); }
   .rule-meta { font-size: 13px; margin-top: 8px; color: #D4D4D8; }
   .rule-meta .eyebrow { margin-right: 6px; }
   .rule-meta a { color: var(--red-bright); font-weight: 700; text-decoration: none; }

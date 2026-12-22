@@ -23,7 +23,7 @@ const work = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b
 const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 const searchIndex = [
   ...work.map((w) => ({ type: 'Case study', title: w.data.title, sub: `${w.data.client} · ${w.data.headlineStat.value} ${w.data.headlineStat.label}`, href: `/work/${w.id}/`, k: [w.data.summary, w.data.industry, ...w.data.tags, ...w.data.skillsShown, ...w.data.facts.map((f) => f.value)].join(' ') })),
-  ...aiBuilds.map((b) => ({ type: 'AI tool', title: b.name, sub: `${b.where} · ${b.status}`, href: b.link && b.link.href.startsWith('/') ? b.link.href : '/#automations', k: `${b.solution} ${b.built} ai automation gpt` })),
+  ...aiBuilds.map((b) => ({ type: 'AI tool', title: b.name, sub: `${b.where} · ${b.status}`, href: b.caseStudy ?? '/#automations', k: `${b.solution} ${b.built} ai automation gpt` })),
   { type: 'AI tool', title: 'UTM link builder (try it)', sub: 'Working demo on this site', href: '/#utm', k: 'utm tagging links hubspot tracking demo tool try' },
   ...experience.map((e) => ({ type: 'Experience', title: `${e.role}, ${e.company}`, sub: e.period, href: '/#sent', k: `${e.text} ${(e.highlights ?? []).join(' ')} ${(e.tools ?? []).join(' ')} ${e.type}` })),
   ...skills.map((s) => ({ type: 'Skill', title: s.name, sub: s.proof.label, href: s.proof.href || '/#top', k: s.text })),
