@@ -46,8 +46,16 @@ export const agentCases: AgentCase[] = [
       'The report covers key metrics, benchmark flags and recommendations.',
       'It also supports or challenges my own observations.',
     ],
-    tested: ['Output checked against the source HubSpot figures each week before sharing.'],
-    result: ['2\u20133 hours down to 20\u201330 minutes, roughly 70\u2013120 hours saved a year.', 'Used every week.'],
+    tested: [
+      'Audited 13 recent campaigns across three reports, comparing every campaign figure with HubSpot: 104 out of 104 matched, with none invented.',
+      'All 19 benchmark flags were correct against the thresholds set in the reports.',
+      'Output is also checked against the source HubSpot figures before sharing.',
+    ],
+    result: [
+      '2\u20133 hours down to 20\u201330 minutes, roughly 70\u2013120 hours saved a year.',
+      'Helped us keep to our email performance standards. It flagged bounce rates that went outside them, so we could make changes that brought them down and got more emails delivered.',
+      'Used every week.',
+    ],
     links: [{ label: 'See the post on LinkedIn', href: 'https://lnkd.in/p/emzUN4Rp' }],
     image: {
       src: '/ai/weekly-reporting-agent.webp',
