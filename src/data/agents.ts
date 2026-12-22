@@ -67,6 +67,27 @@ export const agentCases: AgentCase[] = [
     },
   },
   {
+    id: 'eblast-reporting-agent',
+    name: 'E-blast Reporting Agent',
+    context: 'Hyve Group',
+    built: 'Custom GPT (ChatGPT)',
+    problem: 'Every client e-blast report was a PowerPoint built by hand, which could take up to an hour.',
+    how: [
+      'Turns HubSpot performance exports into a one-page client report: how many emails arrived, how many people engaged and how often they clicked.',
+      'Keeps unique recipients separate from total activity, and labels bot filtering.',
+      'Works out combined rates from the underlying counts instead of averaging percentages.',
+      'Uses the same format for a single send or several audiences.',
+    ],
+    tested: [
+      'Compared seven finished reports, covering 15 sends, with the original HubSpot exports: 281 of 283 figures were correct (99.3%).',
+      'The check found two errors: a delivery gap labelled as bounces, and an overstated open count. Both are why I still check the source fields directly.',
+    ],
+    result: [
+      'Up to an hour down to 5\u201310 minutes per report, including review. These are my working estimates.',
+      'Clients get everything they need on one page.',
+    ],
+  },
+  {
     id: 'utm-tagger',
     name: 'UTM Tagger',
     context: 'Hyve Group',
