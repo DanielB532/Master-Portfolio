@@ -30,6 +30,7 @@ const searchIndex = [
   ...site.tools.flatMap((t) => t.items.map((i) => ({ type: 'Tool', title: i, sub: t.group, href: '/#integrations', k: t.group }))),
   ...coreSkills.map((c) => ({ type: 'Skill', title: c, sub: 'Core skill', href: '/#integrations', k: '' })),
   ...writing.map((w) => ({ type: 'Article', title: w.data.short, sub: `${w.data.topic} · ${w.data.date}`, href: `/writing/${w.id}/`, k: `${w.data.title} ${w.data.summary}` })),
+  { type: 'Page', title: 'AI-Powered Marketing Intelligence Agent', sub: 'Full project: insights, evaluation, feedback loop', href: '/agents/marketing-intelligence-agent/', k: 'weekly reporting agent business intelligence analytics evaluation duplicates anomaly benchmark kpi growth automation' },
   { type: 'Page', title: 'AI agents: full case studies', sub: 'Problem, how it works, testing, results', href: '/agents/', k: 'ai agents llm workflows agentic gpt claude case studies testing evaluation' },
   ...agentCases.map((c) => ({ type: 'AI tool', title: c.name, sub: c.context ? `AI agents · ${c.context}` : 'AI agents', href: `/agents/#${c.id}`, k: [c.problem, ...(c.how ?? []), ...(c.tested ?? []), ...(c.result ?? []), ...(c.list ?? []), c.built, 'ai agent'].filter(Boolean).join(' ') })),
   { type: 'Page', title: 'Contact Daniel', sub: 'Compose an email', href: '/#compose', k: 'contact email hire enquiries message reach linkedin' },

@@ -57,7 +57,10 @@ export const agentCases: AgentCase[] = [
       'Those flags showed us what to go back and fix. The changes we made brought bounce rates down, so more people received our emails.',
       'Used every week.',
     ],
-    links: [{ label: 'See the post on LinkedIn', href: 'https://lnkd.in/p/emzUN4Rp' }],
+    links: [
+      { label: 'See the full project', href: '/agents/marketing-intelligence-agent/' },
+      { label: 'See the post on LinkedIn', href: 'https://lnkd.in/p/emzUN4Rp' },
+    ],
     image: {
       src: '/ai/weekly-reporting-agent.webp',
       alt: 'How the Weekly Reporting Agent works: setup, input, analysis, findings, recommendations and the finished PowerPoint report, with figures blurred',

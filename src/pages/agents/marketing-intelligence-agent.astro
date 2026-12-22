@@ -1,0 +1,359 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+
+const pad = (n: number) => String(n).padStart(2, '0');
+const initials = `${site.firstName[0]}${site.lastName[0]}`;
+
+const kpis = [
+  { v: '104/104', l: 'Figures matched to source', d: 'Across 13 campaigns, with none invented.' },
+  { v: '19/19', l: 'Benchmark flags correct', d: 'Against the provisional thresholds in the reports.' },
+  { v: '20–30 min', l: 'To produce the weekly report', d: 'Down from 2–3 hours by hand.' },
+  { v: '20', l: 'Duplicate files caught', d: 'One full batch, stopped from being counted twice.' },
+  { v: '8.6×', l: 'Largest unsubscribe risk flagged', d: 'Measured against the healthy threshold.' },
+  { v: '17.1%', l: 'Reporting distortion found', d: 'How far mixed email formats pulled down the reported click rate.' },
+];
+
+const problems = [
+  {
+    t: 'Healthy opens, weak clicks',
+    p: 'Several campaigns were being opened but not acted on.',
+    i: 'Open rate was hiding the real problem: the message and the ask weren’t earning the click.',
+    a: ['Judge campaigns on clicks and click-to-open rate', 'Give each email one main call to action', 'Match the ask to the reader’s funnel stage'],
+    b: 'Moves attention from surface metrics to audience action.',
+  },
+  {
+    t: 'Audience fatigue',
+    p: 'Some sends pushed unsubscribes well past the healthy threshold.',
+    i: 'This was a recurring audience-health issue, not a run of one-off bad emails.',
+    a: ['Check every send against an unsubscribe benchmark', 'Escalate high-risk campaigns in management reports', 'Review relevance, frequency and suppression'],
+    b: 'Catches list erosion early and protects future reach.',
+  },
+  {
+    t: 'Good delivery, poor engagement',
+    p: 'In one reporting period every campaign hit its delivery target, yet most fell short on clicks.',
+    i: 'Reaching the inbox isn’t the same as performing. Fixing deliverability would have been the wrong job.',
+    a: ['Report delivery and engagement separately', 'Fix message, audience and call to action first', 'Leave deliverability alone when the data says it’s healthy'],
+    b: 'Points effort at the actual bottleneck.',
+  },
+  {
+    t: 'Wins that weren’t being reused',
+    p: 'Strong newsletters and post-event emails sat in the same report as everything else.',
+    i: 'They shared a pattern: a warm audience, good timing and a genuine reason to click.',
+    a: ['Reuse the newsletter structure where it fits', 'Segment by behaviour and registration', 'Don’t assume cold audiences will respond the same way'],
+    b: 'Turns past results into better briefs.',
+  },
+];
+
+const max = 9;
+const comparisons = [
+  {
+    t: 'Recurring attendee newsletter',
+    tag: 'Closest like-for-like',
+    n: 'Same format and audience type, later edition.',
+    rows: [{ l: 'July edition', v: 1 }, { l: 'Later edition', v: 1.6, on: true }],
+  },
+  {
+    t: 'Hosted audience campaigns',
+    tag: 'Different events and content',
+    n: 'All three December sends beat the July campaign.',
+    rows: [{ l: 'July campaign', v: 1 }, { l: 'December A', v: 4.5, on: true }, { l: 'December B', v: 7.4, on: true }, { l: 'December C', v: 8.3, on: true }],
+  },
+];
+
+const challenges = [
+  { a: 'High open rates mean a good campaign.', c: 'Some of the best-opened emails got very few clicks.', r: 'Reports put more weight on clicks, click-to-open rate and conversion.' },
+  { a: 'One average tells the story.', c: 'Mixing plain-text letters with designed campaigns pulled the reported click rate down by 17.1%.', r: 'Designed, plain-text and warm-audience emails are grouped separately.' },
+  { a: 'A standout result means things are going well.', c: 'A few unusually strong sends were masking weaker ones.', r: 'Outliers are identified and reported in context.' },
+  { a: 'The higher A/B variant won.', c: 'The gap was under one percentage point, so the test was inconclusive.', r: 'No winner is declared without enough evidence.' },
+  { a: 'Strong engagement means revenue.', c: 'There was no registration or revenue data to support that.', r: 'Reports state the attribution gap instead of implying a commercial result.' },
+];
+
+const verdicts = [
+  { k: 'Match', n: 104, d: 'Same as the HubSpot source' },
+  { k: 'Wrong', n: 0, d: 'Different from the source' },
+  { k: 'Invented', n: 0, d: 'Not in the source at all' },
+  { k: 'Can’t verify', n: 9, d: 'Benchmark references with no official document to check against' },
+];
+
+const integrity = [
+  { t: 'Duplicates', d: 'Spotted a full batch of 20 duplicate files, and repeated campaign IDs across screenshots that looked different.' },
+  { t: 'Anomalies', d: 'Separates unusually strong or niche campaigns, so they don’t distort the overall picture.' },
+  { t: 'Missing data', d: 'Says when send dates, unsubscribe reasons or revenue data aren’t there, instead of filling the gap.' },
+];
+
+const loop = [
+  { t: 'Campaign sent', w: 'Me' },
+  { t: 'Performance analysed', w: 'Agent' },
+  { t: 'Risks flagged', w: 'Agent' },
+  { t: 'Actions recommended', w: 'Agent' },
+  { t: 'Decision made', w: 'Human' },
+  { t: 'Next campaign adjusted', w: 'Me' },
+  { t: 'Accuracy checked', w: 'Evaluation' },
+];
+
+const role = [
+  { t: 'Design', d: 'Set the reporting method, what each metric means, and how audience and funnel stage change the reading.' },
+  { t: 'Development', d: 'Built the agent and its report structure, with rules for benchmarks, duplicates and anomalies.' },
+  { t: 'Iteration', d: 'Refined its recommendations and slide formats using what each report taught me.' },
+  { t: 'Evaluation', d: 'Put every figure through an accuracy test, with a fixed verdict for each one.' },
+];
+const skills = ['AI development', 'Marketing operations', 'Growth strategy', 'Business intelligence', 'Automation', 'Commercial analytics'];
+---
+<Base
+  title="AI-Powered Marketing Intelligence Agent | Daniel Boadu"
+  description="An AI agent designed, built and tested by Daniel Boadu that turns raw HubSpot data into reports, risk flags and recommendations. 104 of 104 figures matched to source."
+  image="/og/agents.png"
+  imageAlt="AI agents and LLM workflows by Daniel Boadu"
+  search
+>
+  <section class="hero">
+    <div class="wrap">
+      <article class="mail">
+        <div class="mail-bar">
+          <a class="back" href="/agents/">← Back to AI agents</a>
+          <span class="eyebrow">Project</span>
+        </div>
+        <div class="chips"><span class="chip">AI agent</span><span class="chip plain">Hyve Group</span><span class="chip plain">In use</span></div>
+        <h1>AI-Powered Marketing Intelligence Agent</h1>
+        <div class="sender">
+          <span class="avatar" aria-hidden="true">{initials}</span>
+          <p><b>{site.firstName} {site.lastName}</b> <span class="muted">· Designer and developer</span></p>
+        </div>
+        <p class="lede">I designed, built and tested an AI agent that turns raw HubSpot data into management-ready reports, flags risks and recommends what to do next. It’s built to question my conclusions, not just confirm them.</p>
+        <p class="meta"><span class="eyebrow">Built with</span> Custom GPT (ChatGPT), HubSpot data, PowerPoint <span class="eyebrow aka">Known day to day as</span> Weekly Reporting Agent</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap">
+      <div class="sec-head"><h2>At a glance</h2><span class="eyebrow">Results</span></div>
+      <dl class="kpis">
+        {kpis.map((k) => (<div class="kpi"><dt>{k.l}</dt><dd class="big-num">{k.v}</dd><dd class="kd">{k.d}</dd></div>))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section off">
+    <div class="wrap">
+      <div class="sec-head"><h2>From problem to action</h2><span class="eyebrow">What it found</span></div>
+      <div class="flows">
+        {problems.map((p, i) => (
+          <article class="flow">
+            <h3><span class="n">{pad(i + 1)}</span>{p.t}</h3>
+            <div class="flow-cols">
+              <div><p class="eyebrow">Problem</p><p>{p.p}</p></div>
+              <div><p class="eyebrow red">AI insight</p><p>{p.i}</p></div>
+              <div><p class="eyebrow">Recommended action</p><ul>{p.a.map((x) => <li>{x}</li>)}</ul></div>
+            </div>
+            <p class="value"><b>Value:</b> {p.b}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section light">
+    <div class="wrap">
+      <div class="sec-head"><h2>Earlier and later campaigns</h2><span class="eyebrow">Observed, not causal</span></div>
+      <p class="sub">Click-through rate, indexed so the earlier campaign equals 1×. Campaign names and actual rates are withheld.</p>
+      <ul class="legend" aria-hidden="true"><li><i></i>Earlier</li><li><i class="on"></i>Later</li></ul>
+      <div class="charts">
+        {comparisons.map((c) => (
+          <figure>
+            <figcaption><b>{c.t}</b><span class="eyebrow">{c.tag}</span></figcaption>
+            <ul class="bars">
+              {c.rows.map((r) => (
+                <li title={`${r.l}: ${r.v}× the earlier click-through rate`}>
+                  <span class="bl">{r.l}</span>
+                  <span class="track"><i class:list={{ on: r.on }} style={`width:${(r.v / max) * 100}%`}></i></span>
+                  <span class="bv">{r.v}×</span>
+                </li>
+              ))}
+            </ul>
+            <p class="cn">{c.n}</p>
+          </figure>
+        ))}
+      </div>
+      <p class="caveat"><b>How to read this.</b> These are different campaigns, not a controlled before-and-after test. Event, content and timing differ, and sometimes the audience does too, so I don’t claim the agent caused the difference. Paid and sponsor audiences gave mixed results, so I haven’t shown them as improvements.</p>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap">
+      <div class="sec-head"><h2>Where it challenged the thinking</h2><span class="eyebrow">Better decisions</span></div>
+      <div class="chal-head" aria-hidden="true"><span class="eyebrow">Assumption</span><span class="eyebrow">What the agent said</span><span class="eyebrow">What changed</span></div>
+      <ul class="chal">
+        {challenges.map((c) => (
+          <li>
+            <p class="as"><span class="eyebrow m">Assumption</span>“{c.a}”</p>
+            <p><span class="eyebrow m">What the agent said</span>{c.c}</p>
+            <p><span class="eyebrow m">What changed</span>{c.r}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section light">
+    <div class="wrap">
+      <div class="sec-head"><h2>Then I challenged the agent</h2><span class="eyebrow">Evaluation</span></div>
+      <div class="qa">
+        <div>
+          <p class="qa-num big-num">104/104</p>
+          <p class="qa-lab">campaign figures matched HubSpot</p>
+          <p class="qa-txt">I ran an AI-assisted audit that traced every figure in the reports back to its source and gave it a verdict. It covered 13 campaigns across three reports, including sends, delivery, opens, clicks, unsubscribes and spam complaints.</p>
+        </div>
+        <div>
+          <p class="eyebrow">113 figures checked</p>
+          <div class="stack" role="img" aria-label="104 matched, 9 could not be verified, 0 wrong, 0 invented"><i style="flex:104"></i><i class="cv" style="flex:9"></i></div>
+          <ul class="verd">
+            {verdicts.map((v) => (<li><b>{v.n}</b><span>{v.k}</span><small>{v.d}</small></li>))}
+          </ul>
+        </div>
+      </div>
+      <p class="caveat"><b>Still to test.</b> These reports list each campaign’s own figures. Weekly and monthly totals calculated by the agent are the next thing to evaluate.</p>
+      <div class="integrity">
+        {integrity.map((x) => (<div><h3>{x.t}</h3><p>{x.d}</p></div>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section off">
+    <div class="wrap">
+      <div class="sec-head"><h2>The feedback loop</h2><span class="eyebrow">How it runs</span></div>
+      <ol class="loop">
+        {loop.map((s, i) => (
+          <li class={`s${i + 1}`}><span class="n">{pad(i + 1)}</span><b>{s.t}</b><span class:list={['who', { ai: s.w === 'Agent' }]}>{s.w}</span></li>
+        ))}
+        <li class="ret" aria-label="Then back to step 1"><b>Repeat</b><span class="who">Back to step 01</span></li>
+      </ol>
+      <p class="sub after">The agent analyses and recommends. A person always decides.</p>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap">
+      <div class="sec-head"><h2>What I did</h2><span class="eyebrow">Ownership</span></div>
+      <div class="role">{role.map((r) => (<div><h3>{r.t}</h3><p>{r.d}</p></div>))}</div>
+      <div class="tags">{skills.map((s) => <span class="tag">{s}</span>)}</div>
+    </div>
+  </section>
+
+  <section class="section light end">
+    <div class="wrap end-inner">
+      <a class="next-link" href="/agents/"><span class="eyebrow">Back to AI agents</span><span class="nl">See the other agents I’ve built →</span></a>
+      <a class="btn red" href="/#compose">Reply</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { background: var(--canvas); padding-block: clamp(20px, 3vw, 32px) clamp(28px, 4vw, 48px); }
+  .mail { background: var(--white); border-radius: 16px; padding: clamp(20px, 3vw, 40px); box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+  .mail-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--rule-light); }
+  .back { text-decoration: none; font-weight: 700; font-size: 14px; padding: 6px 12px; margin-left: -12px; border-radius: 999px; }
+  .back:hover { background: #F0F0F2; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
+  .chip { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 4px; background: #F6DADB; color: #8E1A1E; }
+  .chip.plain { background: #F0F0F2; color: var(--grey); }
+  h1 { font-size: clamp(32px, 5.4vw, 68px); font-weight: 800; max-width: 16ch; margin-top: 14px; }
+  .sender { display: flex; gap: 14px; align-items: center; margin-top: 24px; }
+  .avatar { width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--red); color: var(--white); display: grid; place-items: center; font-weight: 800; font-size: 15px; }
+  .muted { color: var(--grey); }
+  .lede { margin-top: 22px; max-width: 62ch; font-size: clamp(17px, 1.9vw, 21px); color: #26262B; }
+  .meta { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--rule-light); font-size: 15px; line-height: 1.9; }
+  .meta .eyebrow { margin-right: 8px; } .meta .aka { margin-left: 24px; }
+
+  .kpis { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .kpi { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: clamp(18px, 2.4vw, 28px); display: flex; flex-direction: column; gap: 10px; }
+  .kpi dt { order: 1; font-weight: 700; font-size: 16px; }
+  .kpi dd { margin: 0; }
+  .kpi .big-num { font-size: clamp(34px, 4.6vw, 56px); margin-bottom: 6px; white-space: nowrap; }
+  .kpi:first-child .big-num { color: var(--red-bright); }
+  .kpi .kd { order: 2; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+
+  .flows { display: grid; gap: 16px; }
+  .flow { background: var(--white); border: 1px solid var(--rule); border-radius: 14px; padding: clamp(20px, 2.6vw, 30px); }
+  .flow h3 { font-size: clamp(20px, 2.4vw, 26px); font-weight: 800; display: flex; gap: 14px; align-items: baseline; }
+  .n { font-family: var(--mono); font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--red); }
+  .flow-cols { display: grid; grid-template-columns: 1fr 1fr 1.15fr; margin-top: 20px; border-top: 1px solid var(--rule); }
+  .flow-cols > div { padding: 18px 22px 18px 0; position: relative; }
+  .flow-cols > div + div { padding-left: 26px; border-left: 1px solid var(--rule); }
+  .flow-cols > div + div::before { content: '→'; position: absolute; left: -11px; top: 14px; width: 22px; height: 22px; border-radius: 50%; background: var(--red); color: var(--white); font-size: 12px; line-height: 22px; text-align: center; }
+  .flow-cols p, .flow-cols li { font-size: 16px; line-height: 1.55; }
+  .flow-cols .eyebrow { font-size: 12px; margin-bottom: 8px; }
+  .flow ul { margin: 0; padding-left: 1.1em; display: grid; gap: 5px; } .flow li::marker { color: var(--red); }
+  .value { border-top: 1px solid var(--rule); padding-top: 14px; font-size: 15px; color: var(--grey); } .value b { color: var(--black); }
+
+  .sub { color: var(--muted); max-width: 66ch; } .after { margin-top: 24px; }
+  .legend { list-style: none; display: flex; gap: 18px; margin: 18px 0 0; padding: 0; font-size: 14px; }
+  .legend li { display: flex; align-items: center; gap: 8px; }
+  .legend i { width: 12px; height: 12px; border-radius: 3px; background: var(--grey-light); } .legend i.on { background: var(--red); }
+  .charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+  figure { margin: 0; border: 1px solid var(--rule); border-radius: 14px; padding: clamp(18px, 2.4vw, 28px); }
+  figcaption { display: grid; gap: 6px; font-size: 18px; }
+  .bars { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 10px; }
+  .bars li { display: grid; grid-template-columns: 104px minmax(0, 1fr) 44px; gap: 10px; align-items: center; font-size: 14.5px; }
+  .track { border-left: 1px solid var(--grey-light); display: block; }
+  .track i { display: block; height: 20px; background: var(--grey-light); border-radius: 0 4px 4px 0; } .track i.on { background: var(--red); }
+  .bv { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+  .cn { margin-top: 18px; font-size: 14.5px; color: var(--muted); }
+  .caveat { margin-top: 24px; padding: 18px 20px; background: var(--off); border-left: 3px solid var(--red); font-size: 15.5px; max-width: none; }
+
+  .chal-head, .chal li { display: grid; grid-template-columns: 1fr 1.2fr 1.2fr; gap: 28px; }
+  .chal-head { padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+  .chal { list-style: none; margin: 0; padding: 0; }
+  .chal li { padding-block: 22px; border-bottom: 1px solid var(--rule); font-size: 16px; }
+  .chal p { color: var(--grey-light); } .chal .as { color: var(--white); font-weight: 700; font-size: 18px; line-height: 1.35; } .chal p:last-child { color: var(--white); }
+  .chal .m { display: none; }
+
+  .qa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 64px); }
+  .qa-num { font-size: clamp(48px, 7.6vw, 92px); color: var(--red); }
+  .qa-lab { font-weight: 700; font-size: 18px; margin-top: 10px; } .qa-txt { margin-top: 14px; color: #26262B; font-size: 16px; }
+  .stack { display: flex; gap: 2px; margin-top: 12px; } .stack i { height: 24px; background: var(--red); border-radius: 4px 0 0 4px; } .stack .cv { background: var(--grey-light); border-radius: 0 4px 4px 0; }
+  .verd { list-style: none; margin: 14px 0 0; padding: 0; }
+  .verd li { display: grid; grid-template-columns: 52px 110px minmax(0, 1fr); gap: 10px; align-items: baseline; padding-block: 11px; border-bottom: 1px solid var(--rule); font-size: 15.5px; }
+  .verd b { font-size: 20px; font-variant-numeric: tabular-nums; } .verd small { color: var(--muted); font-size: 14px; line-height: 1.45; }
+  .integrity { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+  .integrity div { border: 1px solid var(--rule); border-radius: 14px; padding: 22px; } .integrity h3 { font-size: 19px; font-weight: 800; } .integrity p { margin-top: 10px; font-size: 15.5px; color: var(--grey); }
+
+  .loop { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px; }
+  .loop li { position: relative; background: var(--white); border: 1px solid var(--rule); border-radius: 14px; padding: 20px; display: grid; gap: 10px; align-content: start; min-height: 132px; }
+  .loop b { font-size: 18px; line-height: 1.25; }
+  .who { justify-self: start; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; background: #F0F0F2; color: var(--grey); } .who.ai { background: #F6DADB; color: #8E1A1E; }
+  .s5 { grid-column: 4; grid-row: 2; } .s6 { grid-column: 3; grid-row: 2; } .s7 { grid-column: 2; grid-row: 2; } .ret { grid-column: 1; grid-row: 2; }
+  .loop li.ret { background: var(--black); color: var(--white); border-color: var(--black); } .ret .who { background: #2A2A2E; color: var(--grey-light); }
+  .loop li::after { position: absolute; color: var(--red); font-weight: 800; font-size: 20px; line-height: 1; }
+  .s1::after, .s2::after, .s3::after { content: '→'; right: -28px; top: calc(50% - 10px); }
+  .s4::after { content: '↓'; bottom: -28px; left: calc(50% - 6px); }
+  .s5::after, .s6::after, .s7::after { content: '←'; left: -28px; top: calc(50% - 10px); }
+  .loop li.ret::after { content: '↑'; top: -28px; left: calc(50% - 6px); }
+
+  .role { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-bottom: 36px; }
+  .role div { border-top: 2px solid var(--red); padding-top: 16px; } .role h3 { font-size: 20px; font-weight: 800; } .role p { margin-top: 10px; font-size: 15.5px; color: var(--grey-light); }
+  .end-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .next-link { text-decoration: none; display: grid; gap: 8px; } .nl { font-size: clamp(22px, 3vw, 32px); font-weight: 800; letter-spacing: -.02em; line-height: 1.15; } .next-link:hover .nl { color: var(--red); }
+
+  @media (max-width: 860px) {
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .flow-cols, .charts, .qa, .integrity, .chal li { grid-template-columns: 1fr; }
+    .flow-cols > div { padding: 16px 0; }
+    .flow-cols > div + div { padding: 22px 0 16px; border-left: 0; border-top: 1px solid var(--rule); }
+    .flow-cols > div + div::before { content: '↓'; left: 0; top: -11px; }
+    .chal-head { display: none; } .chal li { gap: 14px; } .chal .m { display: block; margin-bottom: 4px; font-weight: 400; }
+    .role { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .loop { grid-template-columns: 1fr; gap: 30px; }
+    .loop li { grid-column: 1; grid-row: auto; min-height: 0; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; padding: 14px 16px; }
+    .loop li.ret { grid-template-columns: 1fr auto; }
+    .loop li::after { content: '↓' !important; left: 24px !important; right: auto !important; top: auto !important; bottom: -25px !important; } .loop li.ret::after { content: none !important; }
+    .meta .aka { display: inline-block; margin-left: 0; }
+  }
+  @media (max-width: 460px) {
+    .kpis, .role { grid-template-columns: 1fr; }
+    .kpi .big-num { font-size: 44px; }
+    .verd li { grid-template-columns: 44px minmax(0, 1fr); } .verd small { grid-column: 2; }
+    .bars li { grid-template-columns: 92px minmax(0, 1fr) 40px; font-size: 13.5px; }
+  }
+</style>
