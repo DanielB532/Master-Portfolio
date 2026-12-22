@@ -59,12 +59,12 @@ const initials = `${site.firstName[0]}${site.lastName[0]}`;
           <span class="eyebrow">Inbox › New message</span>
           <span class="eyebrow">Just now</span>
         </div>
-        <h1 class="subject">{site.role.replace('-', '\u2011')} at <span class="hl">{site.company}</span></h1>
+        <h1 class="subject">{site.headline.lead} <span class="hl">{site.headline.accent}</span></h1>
         <div class="sender">
           <span class="avatar" aria-hidden="true">{initials}</span>
           <div class="sender-meta">
             <p><b>{site.firstName} {site.lastName}</b> <span class="muted addr">&lt;{site.email}&gt;</span></p>
-            <p class="muted small">to you · {site.focus} · {site.location}</p>
+            <p class="muted small">{site.role} at {site.company} · {site.location}</p>
           </div>
         </div>
         <div class="msg-body">

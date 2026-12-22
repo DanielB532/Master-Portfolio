@@ -2,18 +2,21 @@
 export const site = {
   firstName: 'Daniel',
   lastName: 'Boadu',
-  title: 'Email Marketing Co-ordinator at Hyve Group',
+  title: 'Email, CRM & AI',
+  // Homepage headline: `lead` in black, `accent` in red
+  headline: { lead: 'Email and CRM marketer who builds', accent: 'AI tools' },
   focus: 'Email, CRM, automation & AI',
   aka: 'aka \u2018Fed-Ex\u2019, because I always deliver',
   role: 'Email Marketing Co-ordinator',
   company: 'Hyve Group',
   location: 'London, UK',
+  // Matches the opening of Daniel's LinkedIn About section
   intro:
-    'I\u2019m an email marketer with 5+ years of running full campaigns across email, CRM and copywriting, for 20+ B2B and B2C brands in the UK and US. At Hyve Group I own the email execution process for global event brands like Shoptalk, and I use AI to streamline that process and get campaigns out faster.',
+    'I build AI tools that make campaigns faster, cleaner and easier to run. I have 5+ years in email marketing, CRM and copywriting across 20+ B2B and B2C brands in the UK and US, and I\u2019ve used generative AI every day since ChatGPT launched in 2022. At Hyve Group I run email from start to finish for the Shoptalk and Groceryshop events, and I design, build and test AI agents and workflows for my team.',
   stats: [
     { value: '5+', label: 'years in email marketing' },
     { value: '20+', label: 'B2B and B2C brands' },
-    { value: 'UK & US', label: 'markets' },
+    { value: '70\u2013120', label: 'hours a year saved by my AI reporting agent' },
   ],
   email: 'danielboadu03@gmail.com',
   // Shown in the scrolling "worked with" strip
@@ -37,6 +40,11 @@ export const skills = [
     proof: { label: 'Shoptalk 3-email journey', href: '/work/stf26-cold-outbound/' },
   },
   {
+    name: 'AI agents & automation',
+    text: 'Designing, building and testing AI agents that remove repetitive campaign work, from link tagging to reporting.',
+    proof: { label: 'AI agents', href: '/agents/' },
+  },
+  {
     name: 'Copywriting',
     text: 'Plain, persuasive copy for B2B and B2C audiences, written agency-side, freelance and in-house for 20+ brands.',
     proof: { label: 'Future awards emails', href: '/work/future-awards/#samples' },
@@ -50,11 +58,6 @@ export const skills = [
     name: 'Bespoke list building',
     text: 'Building hyper-personalised, bespoke and launch lists for campaigns, so each audience is built around who they are and gets messaging that fits.',
     proof: { label: 'New in my role at Hyve', href: '' },
-  },
-  {
-    name: 'AI & automation',
-    text: 'Building AI assistants and workflows that remove repetitive campaign work, from link tagging to reporting.',
-    proof: { label: 'AI builds', href: '/#ai' },
   },
 ];
 
