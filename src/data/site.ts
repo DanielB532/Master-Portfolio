@@ -128,8 +128,8 @@ export const aiBuilds: {
     solution: 'A workflow that finds target businesses, pulls contact details from their websites and drafts a personalised email for each one into a sheet. I check them before anything is sent, and again afterwards.',
   },
   {
-    name: 'HTML email troubleshooting',
-    short: 'Used AI to find what was breaking two emails, then fixed the code myself.', // homepage
+    name: 'Fixing broken HTML emails with AI',
+    short: 'Found what was breaking two emails, then fixed the code myself.', // homepage
     caseStudy: '/work/html-email-fixes/',
     where: 'Hyve Group',
     status: 'Done',

@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { site, experience, skills, aiBuilds, education, recommendation, coreSkills } from '../data/site';
 
-const work = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+const work = (await getCollection('work', ({ data }) => !data.draft && data.section === 'email')).sort((a, b) => a.data.order - b.data.order);
 const writing = (await getCollection('writing', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 const folders = [
   { id: 'inbox', label: 'Case studies', icon: 'inbox' },

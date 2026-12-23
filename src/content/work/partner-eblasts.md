@@ -1,12 +1,12 @@
 ---
-title: Partner HTML emails, from supplied code to client report
+title: Building partner HTML emails, and fixing broken ones with AI
 order: 5
 client: Hyve Group · Shoptalk and Groceryshop
 industry: B2B events
 period: "2026"
 tags: [HTML email, Partner e-blasts]
-skillsShown: [HTML email builds, HubSpot, Email testing, Dark mode, Client reporting]
-summary: Partners send me their HTML. I build it in HubSpot, fix what breaks, test it, send it and report the results back to them.
+skillsShown: [HTML email builds, AI-assisted debugging, HubSpot, Email testing, Dark mode, Client reporting]
+summary: Partners send me their HTML. I build it in HubSpot, use AI to help fix anything that breaks, then test it, send it and report back to them.
 headlineStat: { value: "11", label: partner e-blasts }
 facts:
   - { label: Shows, value: "Groceryshop, Shoptalk Fall and Shoptalk Spring" }
@@ -45,7 +45,7 @@ results:
   caption: Partner e-blasts, 2026
   items:
     - { value: "11", label: partner e-blasts across three shows }
-    - { value: "3", label: "ways each one is tested: inbox, phone and dark mode" }
+    - { value: "~5 min", label: "to build one, once I had the process down" }
     - { value: "5–10 min", label: "per client report, down from up to an hour" }
 ---
 

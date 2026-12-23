@@ -60,6 +60,7 @@ const work = defineCollection({
       })
       .optional(),
     next: z.array(z.string()).optional(),
+    section: z.enum(['email', 'ai']).default('email'),   // 'ai' keeps it out of the homepage case study list; it's linked from AI tools instead
     draft: z.boolean().default(false),
   }),
 });

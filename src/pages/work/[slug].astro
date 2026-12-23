@@ -4,18 +4,20 @@ import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
   const work = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
-  return work.map((entry, i) => ({ params: { slug: entry.id }, props: { entry, nextEntry: work[i + 1] ?? null } }));
+  const email = work.filter((w) => w.data.section === 'email');
+  return work.map((entry) => ({ params: { slug: entry.id }, props: { entry, nextEntry: entry.data.section === 'email' ? email[email.indexOf(entry) + 1] ?? null : null } }));
 }
 
 const { entry, nextEntry } = Astro.props;
 const d = entry.data;
+const isAi = d.section === 'ai';
 const { Content } = await render(entry);
 ---
 <Base title={`${d.title} | Daniel Boadu`} description={d.summary}>
   <div class="cards">
     <section>
       <article class="wrap">
-        <a class="back" href="/#inbox">← All case studies</a>
+        <a class="back" href={isAi ? '/#automations' : '/#inbox'}>{isAi ? '← All AI tools' : '← All case studies'}</a>
         <h1>{d.title}</h1>
         <div class="sender">
           <span class="avatar" aria-hidden="true">DB</span>
@@ -128,6 +130,8 @@ const { Content } = await render(entry);
       <div class="wrap end-inner">
         {nextEntry
           ? <a href={`/work/${nextEntry.id}/`} class="next-link"><span class="muted">Next case study</span><b>{nextEntry.data.title} →</b></a>
+          : isAi
+          ? <a href="/agents/" class="next-link"><span class="muted">More AI work</span><b>See the AI agents I’ve built →</b></a>
           : <a href="/#inbox" class="next-link"><span class="muted">That’s the last one</span><b>Back to all case studies →</b></a>}
         <a class="btn red" href="/#compose">Get in touch</a>
       </div>
