@@ -10,9 +10,9 @@ summary: Partners send me their HTML. I build it in HubSpot, fix what breaks, te
 headlineStat: { value: "11", label: partner e-blasts }
 facts:
   - { label: Shows, value: "Groceryshop, Shoptalk Fall and Shoptalk Spring" }
-  - { label: Partners, value: "Including Amazon Web Services, DemandTec, Instacart and preezie" }
+  - { label: Brands featured, value: "Including PUMA, STIHL, Amazon Web Services, DemandTec and Instacart" }
   - { label: Platform, value: HubSpot }
-  - { label: My role, value: "HTML build, fixes, testing, sending and reporting" }
+  - { label: My role, value: "HTML build, fixes, testing, sending and reporting, plus some of the audience lists" }
 phasesTitle: How each one works
 phases:
   - job: Build
@@ -20,6 +20,7 @@ phases:
     points:
       - The partner's HTML comes to me as code, and I build it in HubSpot.
       - If the layout breaks, I find the cause and fix the code.
+      - For some sends, I also build the audience list from the data I'm given.
   - job: Test
     label: Before every send
     points:
@@ -28,6 +29,7 @@ phases:
     label: Client sign-off
     points:
       - I share a preview link with our marketing lead, who sends it to the client.
+      - When a client couldn't open the link, I sent them a test email instead so they could still review it.
   - job: Report
     label: After the send
     points:
@@ -43,14 +45,13 @@ results:
   caption: Partner e-blasts, 2026
   items:
     - { value: "11", label: partner e-blasts across three shows }
-    - { value: "32,000+", label: emails delivered }
-    - { value: "31%", label: average open rate }
-    - { value: "99.5%", label: "delivery rate, measured on five of them" }
+    - { value: "3", label: "ways each one is tested: inbox, phone and dark mode" }
+    - { value: "5–10 min", label: "per client report, down from up to an hour" }
 ---
 
 ## The challenge
 
-Partners at Shoptalk and Groceryshop can send their own email to our audience. They supply the code, and it has to look right in every inbox, with a paying client waiting on the result.
+Partners at Shoptalk and Groceryshop can send their own email to our audience. They supply the code, and it has to look right in every inbox, with a client waiting on the result.
 
 ## What I did
 

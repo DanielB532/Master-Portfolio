@@ -97,7 +97,7 @@ const { Content } = await render(entry);
       <section id="results" class="dark">
         <div class="wrap">
           <div class="sec-head"><h2>Results</h2></div>
-          <div class="results">
+          <div class="results" style={`--rcols:${Math.min(d.results.items.length, 4)}`}>
             {d.results.items.map((r) => (<div class="result"><b class="big-num">{r.value}</b><p>{r.label}</p></div>))}
           </div>
           {d.proof && (
@@ -182,7 +182,7 @@ const { Content } = await render(entry);
   .samples a:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(0,0,0,.18); }
   .samples figcaption { font-size: 14px; color: var(--grey); }
 
-  .results { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .results { display: grid; grid-template-columns: repeat(var(--rcols, 4), minmax(0, 1fr)); gap: 24px; }
   .result { display: grid; gap: 8px; align-content: start; }
   .result b { font-size: clamp(32px, 3.8vw, 46px); white-space: nowrap; }
   .result p { color: var(--grey-light); font-size: 15px; line-height: 1.5; }
