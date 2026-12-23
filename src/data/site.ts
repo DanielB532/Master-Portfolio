@@ -16,7 +16,7 @@ export const site = {
   stats: [
     { value: '5+', label: 'years in email marketing' },
     { value: '20+', label: 'B2B and B2C brands' },
-    { value: '70\u2013120', label: 'hours a year saved by my AI reporting agent' },
+    { value: '70\u2013120', label: 'hours a year saved by my AI reporting' },
   ],
   email: 'danielboadu03@gmail.com',
   // Shown in the scrolling "worked with" strip
@@ -36,26 +36,31 @@ export const site = {
 export const skills = [
   {
     name: 'Journey & sequence design',
+    short: 'Multi-step journeys where every send has one job.', // homepage
     text: 'Multi-touch email journeys where each send has one job, built around where the reader is in their decision.',
     proof: { label: 'Shoptalk 3-email journey', href: '/work/stf26-cold-outbound/' },
   },
   {
     name: 'AI agents & automation',
+    short: 'Agents that take repetitive work out of campaigns.', // homepage
     text: 'Designing, building and testing AI agents that remove repetitive campaign work, from link tagging to reporting.',
     proof: { label: 'AI agents', href: '/agents/' },
   },
   {
     name: 'Copywriting',
+    short: 'Plain, persuasive copy for B2B and B2C brands.', // homepage
     text: 'Plain, persuasive copy for B2B and B2C audiences, written agency-side, freelance and in-house for 20+ brands.',
     proof: { label: 'Future awards emails', href: '/work/future-awards/#samples' },
   },
   {
     name: 'Performance analysis',
+    short: 'Judging engagement on quality, not just volume.', // homepage
     text: 'Reading CTR, click-to-open, heat maps and unsubscribes together to judge the quality of engagement, not just the volume.',
     proof: { label: 'Heat map check', href: '/work/stf26-cold-outbound/#results' },
   },
   {
     name: 'Bespoke list building',
+    short: 'Audiences built around who people are.', // homepage
     text: 'Building hyper-personalised, bespoke and launch lists for campaigns, so each audience is built around who they are and gets messaging that fits.',
     proof: { label: 'New in my role at Hyve', href: '' },
   },
@@ -65,11 +70,13 @@ export const skills = [
 export const aiBuilds: {
   name: string; where: string; status: string; built: string; problem: string; solution: string;
   link?: { label: string; href: string };
+  short: string;
   caseStudy?: string; // where the card's title and case study link go
   image?: { src: string; alt: string };
 }[] = [
   {
     name: 'UTM Tagger',
+    short: 'Tags and checks campaign links, ready for HubSpot. An hour down to 5–10 minutes.', // homepage
     caseStudy: '/agents/#utm-tagger',
     where: 'Hyve Group',
     status: 'In use',
@@ -80,6 +87,7 @@ export const aiBuilds: {
   },
   {
     name: 'Weekly Reporting Agent',
+    short: 'Turns HubSpot data into a leadership report. 2–3 hours down to 20–30 minutes.', // homepage
     caseStudy: '/agents/#weekly-reporting-agent',
     where: 'Hyve Group',
     status: 'In use',
@@ -91,6 +99,7 @@ export const aiBuilds: {
   },
   {
     name: 'E-blast Reporting Workflow',
+    short: 'Turns HubSpot exports into a one-page client report. Up to an hour down to 5–10 minutes.', // homepage
     caseStudy: '/agents/#eblast-reporting',
     where: 'Hyve Group',
     status: 'In use',
@@ -100,6 +109,7 @@ export const aiBuilds: {
   },
   {
     name: 'Fintech Meetup email enhancer',
+    short: 'Strengthens drafted emails with the right event facts and proof points.', // homepage
     caseStudy: '/agents/#knowledge-bases',
     where: 'Hyve Group',
     status: 'Previously used',
@@ -109,6 +119,7 @@ export const aiBuilds: {
   },
   {
     name: 'B2B outreach agent',
+    short: 'Finds target businesses and drafts personalised emails for me to check.', // homepage
     caseStudy: '/agents/#b2b-outreach-agent',
     where: 'Side business',
     status: 'In use',
@@ -118,6 +129,7 @@ export const aiBuilds: {
   },
   {
     name: 'HTML email troubleshooting',
+    short: 'Used AI to find what was breaking two emails, then fixed the code myself.', // homepage
     caseStudy: '/work/html-email-fixes/',
     where: 'Hyve Group',
     status: 'Done',
@@ -127,6 +139,7 @@ export const aiBuilds: {
   },
   {
     name: 'This website',
+    short: 'Designed, built and deployed with Claude Code.', // homepage
     caseStudy: '/agents/#ai-coding',
     where: 'Personal',
     status: 'Live',
