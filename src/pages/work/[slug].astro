@@ -160,6 +160,7 @@ const { Content } = await render(entry);
   .prose :global(p), .prose :global(ul) { font-size: 17px; line-height: 1.65; }
   .prose :global(ul) { padding-left: 1.1em; display: grid; gap: 8px; }
   .prose :global(li::marker) { color: var(--red); }
+  .prose :global(a) { color: var(--red); font-weight: 600; text-underline-offset: 3px; }
 
   .sends { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 16px; }
   .send { border: 1px solid var(--rule); border-radius: 12px; display: flex; flex-direction: column; min-width: 0; }

@@ -86,6 +86,7 @@ export const agentCases: AgentCase[] = [
       'Up to an hour down to 5\u201310 minutes per report, including review. These are my working estimates.',
       'Clients can see delivery, opens and clicks on one page.',
     ],
+    links: [{ label: 'See the emails behind the reports', href: '/work/partner-eblasts/' }],
   },
   {
     id: 'utm-tagger',

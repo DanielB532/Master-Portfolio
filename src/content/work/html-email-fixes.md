@@ -1,6 +1,6 @@
 ---
 title: Fixing broken HTML emails with AI
-order: 5
+order: 6
 client: Hyve Group · Groceryshop 2026
 industry: B2B events
 period: Sep 2026
