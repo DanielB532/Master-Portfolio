@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 import { agentsPage, agentCases, testingMethod } from '../data/agents';
 
-const pad = (n: number) => String(n).padStart(2, '0');
 const initials = `${site.firstName[0]}${site.lastName[0]}`;
 const rows = (c: (typeof agentCases)[number]) =>
   [
@@ -22,187 +21,113 @@ const rows = (c: (typeof agentCases)[number]) =>
   imageAlt="AI agents and LLM workflows by Daniel Boadu"
   search
 >
-  <section class="cs-hero">
-    <div class="wrap">
-      <article class="mail">
-        <div class="mail-bar">
-          <a class="back" href="/#automations">← Back to inbox</a>
-          <span class="eyebrow">Automations</span>
-        </div>
-        <div class="mail-labels">
-          <span class="label-chip">AI agents</span>
-          <span class="label-chip plain">{agentCases.length} case studies</span>
-        </div>
+  <div class="cards">
+    <section>
+      <article class="wrap">
+        <a class="back" href="/">← Home</a>
         <h1>AI agents and LLM workflows I’ve built</h1>
         <div class="sender">
           <span class="avatar" aria-hidden="true">{initials}</span>
-          <div class="sender-meta">
-            <p><b>{site.firstName} {site.lastName}</b> <span class="muted">· {site.role}, {site.company}</span></p>
-            <p class="muted small">to hiring team</p>
+          <div>
+            <p><b>{site.firstName} {site.lastName}</b></p>
+            <p class="muted small">{site.role} at {site.company} · {site.location}</p>
           </div>
         </div>
         <div class="intro">{agentsPage.intro.map((p) => <p>{p}</p>)}</div>
-
         <dl class="stats">
-          {agentsPage.stats.map((s) => (<div><dt class="eyebrow">{s.label}</dt><dd>{s.value}</dd></div>))}
+          {agentsPage.stats.map((s) => (<div><dt>{s.label}</dt><dd>{s.value}</dd></div>))}
         </dl>
-
         <nav class="toc" aria-label="Case studies on this page">
-          <p class="eyebrow">In this message</p>
-          <ol>
-            {agentCases.map((c, i) => (
-              <li><a href={`#${c.id}`}><span class="n">{pad(i + 1)}</span><span class="t">{c.name}</span><span class="w">{c.context ?? ''}</span></a></li>
-            ))}
-            <li><a href="#testing"><span class="n">{pad(agentCases.length + 1)}</span><span class="t">How I test AI output</span><span class="w">Method</span></a></li>
-          </ol>
+          {agentCases.map((c) => <a href={`#${c.id}`}>{c.name}</a>)}
+          <a href="#testing">How I test AI output</a>
         </nav>
       </article>
-    </div>
-  </section>
+    </section>
 
-  <section class="section off cases">
-    <div class="wrap case-list">
-      {agentCases.map((c, i) => (
-        <article class="case" id={c.id}>
-          <header class="case-head">
-            <span class="n">{pad(i + 1)}</span>
-            <div>
-              <h2>{c.name}</h2>
-              {(c.context || c.status) && <p class="eyebrow">{c.context}{c.context && c.status && ' · '}{c.status && <span class:list={['status', { dev: c.status === 'In development' }]}>{c.status}</span>}</p>}
-            </div>
+    {agentCases.map((c) => (
+      <section id={c.id}>
+        <article class="wrap case">
+          <header>
+            <h2>{c.name}</h2>
+            {(c.context || c.status) && <p class="muted small">{[c.context, c.status].filter(Boolean).join(' · ')}</p>}
           </header>
-          <dl class="case-body">
+          <dl class="rows">
             {rows(c).map((r) => (
-              <div class="row">
-                <dt class="eyebrow">{r.label}</dt>
-                <dd>
-                  {r.items.length > 1
-                    ? <ul>{r.items.map((t) => <li>{t}</li>)}</ul>
-                    : <p>{r.items[0]}</p>}
-                </dd>
+              <div>
+                <dt>{r.label}</dt>
+                <dd>{r.items.length > 1 ? <ul>{r.items.map((t) => <li>{t}</li>)}</ul> : r.items[0]}</dd>
               </div>
             ))}
+            {c.image && (
+              <div>
+                <dt>What it looks like</dt>
+                <dd><a class="shot" href={c.image.src} target="_blank" rel="noopener"><img src={c.image.src} alt={c.image.alt} loading="lazy" width="1536" height="1024" /></a></dd>
+              </div>
+            )}
+            {c.links && (
+              <div>
+                <dt>See more</dt>
+                <dd class="case-links">{c.links.map((l) => (<a href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{l.label} →</a>))}</dd>
+              </div>
+            )}
           </dl>
-          {c.image && (
-            <a class="shot" href={c.image.src} target="_blank" rel="noopener">
-              <img src={c.image.src} alt={c.image.alt} loading="lazy" width="1536" height="1024" />
-            </a>
-          )}
-          {c.links && (
-            <p class="case-links">
-              {c.links.map((l) => (
-                <a href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{l.label} →</a>
-              ))}
-            </p>
-          )}
         </article>
-      ))}
-    </div>
-  </section>
+      </section>
+    ))}
 
-  <section class="section dark" id="testing">
-    <div class="wrap method">
-      <div>
-        <p class="eyebrow red-text">Method</p>
-        <h2>How I test AI output</h2>
+    <section class="dark" id="testing">
+      <div class="wrap case">
+        <header><h2>How I test AI output</h2></header>
+        <dl class="rows">
+          {testingMethod.map((m) => (<div><dt>{m.step}</dt><dd class="light-text">{m.text}</dd></div>))}
+        </dl>
       </div>
-      <ol>
-        {testingMethod.map((m) => (<li><div><b>{m.step}</b><p>{m.text}</p></div></li>))}
-      </ol>
-    </div>
-  </section>
+    </section>
 
-  <section class="section light end">
-    <div class="wrap end-inner">
-      <a class="next-link" href="/#inbox">
-        <span class="eyebrow">Back to the inbox</span>
-        <span class="nl-title">Email and marketing case studies →</span>
-      </a>
-      <a class="btn red" href="/#compose">Reply</a>
-    </div>
-  </section>
+    <section class="bare">
+      <div class="wrap end-inner">
+        <a class="next-link" href="/#inbox"><span class="muted">More of my work</span><b>Email and marketing case studies →</b></a>
+        <a class="btn red" href="/#compose">Get in touch</a>
+      </div>
+    </section>
+  </div>
 </Base>
 
 <style>
-  .cs-hero { background: var(--canvas); padding-block: clamp(20px, 3vw, 32px) clamp(28px, 4vw, 48px); }
-  .mail { background: var(--white); border-radius: 16px; padding: clamp(20px, 3vw, 40px); box-shadow: 0 1px 2px rgba(0,0,0,.05); --muted: var(--grey); --rule: var(--rule-light); }
-  .mail-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--rule-light); }
-  .back { text-decoration: none; font-weight: 700; font-size: 14px; color: var(--black); padding: 6px 12px; margin-left: -12px; border-radius: 999px; }
-  .back:hover { background: #F0F0F2; }
-  .mail-labels { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
-  .label-chip { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 4px; background: #F6DADB; color: #8E1A1E; }
-  .label-chip.plain { background: #F0F0F2; color: var(--grey); }
-  h1 { font-size: clamp(32px, 5vw, 64px); font-weight: 800; max-width: 18ch; margin-top: 14px; }
+  h1 { font-size: clamp(32px, 5vw, 60px); font-weight: 800; max-width: 18ch; margin-top: 24px; }
   .sender { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; margin-top: 24px; }
   .avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--red); color: var(--white); display: grid; place-items: center; font-weight: 800; font-size: 15px; }
   .muted { color: var(--grey); }
-  .small { font-size: 13.5px; }
-  .intro { margin-top: 22px; display: grid; gap: 12px; max-width: 64ch; }
-  .intro p { font-size: clamp(17px, 1.8vw, 20px); color: #26262B; line-height: 1.6; }
-
-  .stats { margin: clamp(24px, 4vw, 36px) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-  .stats div { padding: 20px 18px 20px 0; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 8px; min-width: 0; }
+  .small { font-size: 14px; }
+  .intro { margin-top: 22px; display: grid; gap: 12px; max-width: 72ch; }
+  .intro p { font-size: clamp(17px, 1.7vw, 19px); color: #26262B; line-height: 1.6; }
+  .stats { margin: 30px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--rule); }
+  .stats div { padding: 20px 18px 20px 0; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px; min-width: 0; }
   .stats div + div { padding-left: 18px; border-left: 1px solid var(--rule); }
+  .stats dt { font-size: 14px; line-height: 1.45; color: var(--grey); }
   .stats dd { margin: 0; font-size: clamp(22px, 2.4vw, 30px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
-  .stats div:first-child dd { color: var(--red); }
-
-  .toc { margin-top: clamp(24px, 4vw, 36px); display: grid; gap: 10px; }
-  .toc ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
-  .toc a { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--black); }
-  .toc a:hover .t { color: var(--red); }
-  .toc .n { font-family: var(--mono); font-size: 12px; color: var(--red); }
-  .toc .t { font-weight: 700; font-size: 15.5px; }
-  .toc .w { font-size: 13px; color: var(--grey); text-align: right; }
-
-  .case-list { display: grid; gap: 20px; }
-  .case { background: var(--white); border: 1px solid var(--rule-light); border-radius: 14px; padding: clamp(20px, 3vw, 36px); scroll-margin-top: 84px; --muted: var(--grey); --rule: var(--rule-light); }
-  .case-head { display: grid; grid-template-columns: 2.8rem minmax(0, 1fr); gap: 10px; align-items: baseline; padding-bottom: 18px; border-bottom: 2px solid var(--black); }
-  .case-head .n { font-family: var(--mono); font-size: 14px; color: var(--red); }
-  .case-head h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: -0.02em; }
-  .case-head .eyebrow { margin-top: 6px; }
-  .status { color: var(--black); }
-  .status.dev { color: var(--red); }
-  .case-body { margin: 0; }
-  .row { display: grid; grid-template-columns: minmax(140px, 200px) minmax(0, 1fr); gap: 20px; padding-block: 16px; border-bottom: 1px solid var(--rule); }
-  .row dt { padding-top: 4px; }
-  .row dd { margin: 0; max-width: 68ch; }
-  .row p, .row li { font-size: 16.5px; line-height: 1.6; color: #26262B; }
-  .row ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
-  .row li::marker { color: var(--red); }
-  .shot { display: block; margin-top: 20px; border: 1px solid var(--rule-light); border-radius: 10px; overflow: hidden; }
+  .toc { margin-top: 22px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 24px; }
+  .toc a { padding: 8px 0; font-weight: 600; font-size: 15.5px; text-decoration: none; }
+  .toc a:hover { color: var(--red); }
+  .case header { padding-bottom: 18px; border-bottom: 1px solid var(--rule); }
+  .case h2 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+  .case header p { margin-top: 4px; }
+  .shot { display: block; border: 1px solid var(--rule-light); border-radius: 10px; overflow: hidden; }
   .shot img { display: block; width: 100%; height: auto; }
-  .case-links { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px 24px; }
-  .case-links a { font-weight: 700; font-size: 15px; color: var(--black); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px; }
-  .case-links a:hover { color: var(--red); }
-
-  .method { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(28px, 6vw, 80px); scroll-margin-top: 84px; }
-  .method h2 { font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; margin-top: 10px; }
-  .red-text { color: var(--red-bright); }
-  .method ol { margin: 0; padding: 0; list-style: none; counter-reset: n; }
-  .method li { counter-increment: n; display: grid; grid-template-columns: 2.5rem 1fr; padding-block: 18px; border-bottom: 1px solid var(--rule-dark); }
-  .method li:first-child { border-top: 1px solid var(--rule-dark); }
-  .method li::before { content: counter(n, decimal-leading-zero); font-family: var(--mono); font-size: 13px; color: var(--red-bright); padding-top: 4px; }
-  .method b { font-size: 18px; }
-  .method li p { color: var(--grey-light); margin-top: 4px; font-size: 15.5px; }
-  #testing { scroll-margin-top: 64px; }
-
+  .case-links { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+  .case-links a { font-weight: 700; font-size: 15px; color: var(--red); text-decoration: none; }
+  .case-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .light-text { color: var(--grey-light); }
   .end-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
-  .next-link { text-decoration: none; display: grid; gap: 8px; }
-  .nl-title { font-size: clamp(22px, 3vw, 32px); font-weight: 800; letter-spacing: -0.02em; }
-  .next-link:hover .nl-title { color: var(--red); }
-
+  .wrap.end-inner { margin-top: 20px; }
+  .next-link { text-decoration: none; display: grid; gap: 4px; }
+  .next-link b { font-size: clamp(20px, 2.6vw, 28px); font-weight: 800; letter-spacing: -0.02em; }
+  .next-link:hover b { color: var(--red); }
   @media (max-width: 900px) {
     .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .stats div + div:nth-child(3) { padding-left: 0; border-left: 0; }
     .stats div:nth-child(n+3) { border-top: 1px solid var(--rule); }
-    .toc ol { grid-template-columns: 1fr; }
-    .method { grid-template-columns: 1fr; }
+    .toc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  @media (max-width: 640px) {
-    .row { grid-template-columns: 1fr; gap: 6px; }
-    .row dt { padding-top: 0; }
-    .toc .w { display: none; }
-    .toc a { grid-template-columns: 2.2rem minmax(0, 1fr); }
-    .case-head { grid-template-columns: 2.2rem minmax(0, 1fr); }
-  }
+  @media (max-width: 520px) { .toc { grid-template-columns: 1fr; gap: 0; } }
 </style>

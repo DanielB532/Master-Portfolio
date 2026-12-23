@@ -55,7 +55,6 @@ export const agentCases: AgentCase[] = [
       '2\u20133 hours down to 20\u201330 minutes, roughly 70\u2013120 hours saved a year.',
       'Helped us maintain our email performance standards by flagging bounce rates whenever they went outside them.',
       'Those flags showed us what to go back and fix. The changes we made brought bounce rates down, so more people received our emails.',
-      'Used every week.',
     ],
     links: [
       { label: 'See the full project', href: '/agents/marketing-intelligence-agent/' },

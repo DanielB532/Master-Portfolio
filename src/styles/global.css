@@ -81,3 +81,24 @@ a { color: inherit; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .big-num { font-weight: 800; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+
+/* Inner pages: the homepage's white cards on a grey canvas, with labels on the left and details on the right. */
+.cards { --label: 14rem; background: var(--canvas); padding-block: 24px 64px; display: grid; gap: 20px; }
+.cards > section { background: none; padding: 0; scroll-margin-top: 88px; }
+.cards > section > .wrap { width: calc(100% - var(--gutter) * 2); max-width: calc(var(--max) - var(--gutter) * 2); background: var(--white); border-radius: 16px; padding: clamp(20px, 3vw, 40px); box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+.cards > section.dark > .wrap { background: var(--black); }
+.cards > section.bare > .wrap { background: none; box-shadow: none; border-radius: 0; padding: 0; }
+.cards .eyebrow { font-family: var(--sans); font-size: 14px; letter-spacing: 0; text-transform: none; }
+.cards .sec-head { display: block; border-top: 0; padding: 0 0 16px; margin-bottom: 24px; border-bottom: 1px solid var(--rule); }
+.cards .sec-head h2 { font-size: 26px; font-weight: 800; letter-spacing: -.02em; text-transform: none; }
+.cards .btn { border-radius: 999px; }
+.cards .back { display: inline-block; text-decoration: none; font-weight: 700; font-size: 14px; color: var(--grey); }
+.cards .back:hover { color: var(--red); }
+.cards .rows { margin: 0; }
+.cards .rows > div { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); gap: 20px; padding-block: 18px; border-bottom: 1px solid var(--rule); }
+.cards .rows > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.cards .rows dt { font-weight: 700; font-size: 15.5px; line-height: 1.6; }
+.cards .rows dd { margin: 0; font-size: 16px; line-height: 1.6; max-width: 70ch; }
+.cards .rows ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
+.cards .rows li::marker { color: var(--red); }
+@media (max-width: 760px) { .cards .rows > div { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
